@@ -646,5 +646,122 @@
     "offer_id": "00cbffc3-6fcf-40b1-a6fb-468d29f3ead2",
     "name": "Monarch",
     "posted_at": "2026-12-31T22:23:16.067679+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588331487290204421",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "02f12acb-cd51-41b1-a6df-c32ce4873235",
+    "name": "Jelly Fit: Triangle Puzzle",
+    "posted_at": "2026-12-31T23:02:16.454524+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588331498766078107",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "d6e0072e-95d6-4d02-bcb7-d2f2fb697c50",
+    "name": "Draw Dots - Line Puzzle",
+    "posted_at": "2026-12-31T23:02:19.582314+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588331510048489514",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "6165dd96-6205-4ec5-9a38-5329ad4cb9c4",
+    "name": "Umbrella Escape",
+    "posted_at": "2026-12-31T23:02:22.080109+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588331520114954382",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "44291293",
+    "name": "Free My Cat",
+    "posted_at": "2026-12-31T23:02:24.237379+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588331529401270444",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "45750596",
+    "name": "Monopoly Go!",
+    "posted_at": "2026-12-31T23:02:26.529527+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588331538851045542",
+    "channel_id": "1588154948544364645",
+    "site": "rewardflow",
+    "offer_id": "a25d70a8-c840-4f8e-ad6f-d7cb885ba543",
+    "name": "Free My Cat",
+    "posted_at": "2026-12-31T23:02:28.793021+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588331548292419747",
+    "channel_id": "1588154948544364645",
+    "site": "rewardflow",
+    "offer_id": "26c36d95-a1b7-4a16-b243-b4261a43866f",
+    "name": "Goblin Heist",
+    "posted_at": "2026-12-31T23:02:31.228373+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588331558593364020",
+    "channel_id": "1588154948544364645",
+    "site": "cashinstyle",
+    "offer_id": "41613960",
+    "name": "OneShot Pool",
+    "posted_at": "2026-12-31T23:02:33.439568+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588331567649001585",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "44058431",
+    "name": "Liquid Lab - Water Sort Puzzle",
+    "posted_at": "2026-12-31T23:02:35.667628+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588331577455157259",
+    "channel_id": "1588004964544806954",
+    "site": "earnquid",
+    "offer_id": "notik:ext-37919559-11qRp1kSw3y2h6HX",
+    "name": "Big Card Solitaire",
+    "posted_at": "2026-12-31T23:02:38.053834+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588331587483869184",
+    "channel_id": "1588155659176644708",
+    "site": "rewardflow",
+    "offer_id": "c65e1e98-7316-4f9c-85c3-2054b8f8a9d7",
+    "name": "Kalshi: Trade Sports & Events",
+    "posted_at": "2026-12-31T23:02:40.363524+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588331596883296320",
+    "channel_id": "1588155659176644708",
+    "site": "rewardflow",
+    "offer_id": "07e7be83-014f-4218-b7e1-082526cf6ad3",
+    "name": "SoFi Smart Card",
+    "posted_at": "2026-12-31T23:02:42.559213+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588331606068826182",
+    "channel_id": "1588155659176644708",
+    "site": "rewardflow",
+    "offer_id": "c5990b3d-9da9-41ba-ae2f-4ef3356991f1",
+    "name": "Figure Markets",
+    "posted_at": "2026-12-31T23:02:44.731469+00:00"
   }
 ]
