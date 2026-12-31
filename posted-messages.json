@@ -43,5 +43,113 @@
     "offer_id": "9f069ccf-7adf-461a-a698-efb5e67fcbf6",
     "name": "Clash.gg",
     "posted_at": "2026-12-31T19:08:03.290714+00:00"
+  },
+  {
+    "hook": "HOOK_CASINO",
+    "message_id": "1588279779864482026",
+    "channel_id": "1588155171828142131",
+    "site": "bitrewards",
+    "offer_id": "01a2cd66-24a6-7a77-a6fe-f47bf4918c37",
+    "name": "BlueGem.gg",
+    "posted_at": "2026-12-31T19:36:48.419478+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588279791298281553",
+    "channel_id": "1588154948544364645",
+    "site": "bitrewards",
+    "offer_id": "01a2cd61-b266-70a6-a9e3-3e8b18cd7dc5",
+    "name": "Boom Forts",
+    "posted_at": "2026-12-31T19:36:51.432917+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588279801729261739",
+    "channel_id": "1588154948544364645",
+    "site": "bitrewards",
+    "offer_id": "01a2cd61-b314-7eee-a94d-bc9306863166",
+    "name": "Free My Cat",
+    "posted_at": "2026-12-31T19:36:53.628145+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588279810986213436",
+    "channel_id": "1588154948544364645",
+    "site": "bitrewards",
+    "offer_id": "01a2cd61-b2cd-73e5-b4d4-35bda3986715",
+    "name": "Find The Teddy",
+    "posted_at": "2026-12-31T19:36:55.867167+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588279820939301056",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "42769123",
+    "name": "MegaMineWinterEdition_AOS_Cashinstyle",
+    "posted_at": "2026-12-31T19:36:59.785212+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588279836764413962",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "44276182",
+    "name": "Bubble Pop Legends",
+    "posted_at": "2026-12-31T19:37:01.981567+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588279846247600389",
+    "channel_id": "1587689587226976366",
+    "site": "rewardflow",
+    "offer_id": "a6331fe3-a896-4166-ae95-dff6019ca210",
+    "name": "Screw Out 3D: Nut Sort Jam",
+    "posted_at": "2026-12-31T19:37:04.323191+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588279855932252283",
+    "channel_id": "1588004964544806954",
+    "site": "earnquid",
+    "offer_id": "arcscale:408bf908-af84-4a32-a8fb-7898c680f101",
+    "name": "Lucky Bunny",
+    "posted_at": "2026-12-31T19:37:06.548714+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588279864916447263",
+    "channel_id": "1588004964544806954",
+    "site": "earnquid",
+    "offer_id": "arcscale:884929ea-c460-4953-b844-87e901c4e5d9",
+    "name": "SplashCoins",
+    "posted_at": "2026-12-31T19:37:08.749704+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588279874248904828",
+    "channel_id": "1588004964544806954",
+    "site": "earnquid",
+    "offer_id": "arcscale:c246fd10-0694-422c-b964-a6182b57a274",
+    "name": "Sweeeep",
+    "posted_at": "2026-12-31T19:37:11.023014+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588279883891744840",
+    "channel_id": "1588155659176644708",
+    "site": "cashinstyle",
+    "offer_id": "44740266",
+    "name": "SoFi Smart Card - Create your account",
+    "posted_at": "2026-12-31T19:37:13.206901+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588279893056028712",
+    "channel_id": "1588155659176644708",
+    "site": "cashinstyle",
+    "offer_id": "44740306",
+    "name": "Firstcard – Get Approved to Build Credit",
+    "posted_at": "2026-12-31T19:37:15.406009+00:00"
   }
 ]
