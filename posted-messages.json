@@ -81,27 +81,27 @@
     "posted_at": "2026-12-31T19:36:55.867167+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588279820939301056",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339244865167400",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "42769123",
     "name": "MegaMineWinterEdition_AOS_Cashinstyle",
     "posted_at": "2026-12-31T19:36:59.785212+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588279836764413962",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339296757219342",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "44276182",
     "name": "Bubble Pop Legends",
     "posted_at": "2026-12-31T19:37:01.981567+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588279846247600389",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339349471240355",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "a6331fe3-a896-4166-ae95-dff6019ca210",
     "name": "Screw Out 3D: Nut Sort Jam",
@@ -180,9 +180,9 @@
     "posted_at": "2026-12-31T20:20:06.793015+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588290687424798901",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339401447182457",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "44af4071-23c8-43bc-821f-741abe33e9c6",
     "name": "Chaos Crusier - Android",
@@ -207,18 +207,18 @@
     "posted_at": "2026-12-31T20:20:13.700834+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588290716398784712",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339453447905522",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "45925078",
     "name": "Farkle Dice Roll",
     "posted_at": "2026-12-31T20:20:15.873876+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588290725777248439",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339505876959412",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "a937e4e1-1bad-4206-847e-b9486b1ce8e0",
     "name": "Screw Out 3D: Nut Sort Jam",
@@ -243,18 +243,18 @@
     "posted_at": "2026-12-31T20:20:22.968426+00:00"
   },
   {
-    "hook": "HOOK_GLOBAL",
-    "message_id": "1588301877823672505",
-    "channel_id": "1587689770081853572",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339557957369917",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "01aab876-0df4-48d4-a761-fee0b00e1a56",
     "name": "Puffer Pals: Logic Puzzles",
     "posted_at": "2026-12-31T21:04:37.826494+00:00"
   },
   {
-    "hook": "HOOK_GLOBAL",
-    "message_id": "1588301890876219434",
-    "channel_id": "1587689770081853572",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339609908023418",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "f3cf3eb5-b1c6-4f37-9f4c-b4c7a5dcbbeb",
     "name": "Tap Blast: Cube Crush",
@@ -279,9 +279,9 @@
     "posted_at": "2026-12-31T21:04:45.049520+00:00"
   },
   {
-    "hook": "HOOK_GLOBAL",
-    "message_id": "1588301921033261058",
-    "channel_id": "1587689770081853572",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339661804142595",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "8933dfed-d50f-4180-8a48-71fbeda7fe8d",
     "name": "Gobble Swirl: Swallow It All",
@@ -297,9 +297,9 @@
     "posted_at": "2026-12-31T21:04:49.825960+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588301941186887822",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339713541017743",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "45826779",
     "name": "Monopoly Go!",
@@ -315,9 +315,9 @@
     "posted_at": "2026-12-31T21:04:54.437795+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588301960321437736",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339765823021269",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "45826921",
     "name": "Time Master",
@@ -351,9 +351,9 @@
     "posted_at": "2026-12-31T21:05:03.530253+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588301998963564717",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339817958342708",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "08167979-2883-4920-8c1e-9360eff2e401",
     "name": "Treasure Push Party",
@@ -378,18 +378,18 @@
     "posted_at": "2026-12-31T21:05:11.149402+00:00"
   },
   {
-    "hook": "HOOK_FINANCIAL",
-    "message_id": "1588302030319915019",
-    "channel_id": "1588155659176644708",
+    "hook": "HOOK_US",
+    "message_id": "1588339869493764152",
+    "channel_id": "1587689587226976366",
     "site": "rewardflow",
     "offer_id": "3b7d015c-3ec9-4ab9-8bdc-96fae5b47e18",
     "name": "JustPlay",
     "posted_at": "2026-12-31T21:05:13.480461+00:00"
   },
   {
-    "hook": "HOOK_FINANCIAL",
-    "message_id": "1588302040411676677",
-    "channel_id": "1588155659176644708",
+    "hook": "HOOK_US",
+    "message_id": "1588339922262036711",
+    "channel_id": "1587689587226976366",
     "site": "rewardflow",
     "offer_id": "6ef3f5bb-e27b-4120-8f79-7771f8984785",
     "name": "myCashery: Earn Money",
@@ -423,9 +423,9 @@
     "posted_at": "2026-12-31T21:45:24.122993+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588312151473262727",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339974288441516",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "44271359",
     "name": "OneShot Pool",
@@ -450,18 +450,18 @@
     "posted_at": "2026-12-31T21:45:31.258295+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588312181097758771",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340026255605792",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "42792542",
     "name": "Hungry Shredder - Android - US - CPE",
     "posted_at": "2026-12-31T21:45:33.508833+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588312190568501359",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340078806175754",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "45810376",
     "name": "Doomsday: Last Survivors",
@@ -477,27 +477,27 @@
     "posted_at": "2026-12-31T21:45:37.964728+00:00"
   },
   {
-    "hook": "HOOK_GLOBAL",
-    "message_id": "1588321498316279859",
-    "channel_id": "1587689770081853572",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340130996035737",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "eaf3b3d5-1dbb-4b00-bf9d-f16e77e26f1e",
     "name": "Match Duel: Fruit Puzzle Duels",
     "posted_at": "2026-12-31T22:22:34.856757+00:00"
   },
   {
-    "hook": "HOOK_GLOBAL",
-    "message_id": "1588321507224985692",
-    "channel_id": "1587689770081853572",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340183730880634",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "cfad9431-b17c-499c-ac7d-fb9dd7e14b04",
     "name": "Tap Blast: Cube Crush",
     "posted_at": "2026-12-31T22:22:37.078298+00:00"
   },
   {
-    "hook": "HOOK_GLOBAL",
-    "message_id": "1588321516687327333",
-    "channel_id": "1587689770081853572",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340235572355233",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "1286dc19-d9bf-49aa-962b-6f62ceb4c722",
     "name": "Jelly Fit: Triangle Puzzle",
@@ -558,27 +558,27 @@
     "posted_at": "2026-12-31T22:22:52.761051+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588321582575783997",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340287808471170",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "43588603",
     "name": "Color Bolts Sort",
     "posted_at": "2026-12-31T22:22:54.974418+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588321591723294810",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340339381641248",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "44072175",
     "name": "Block Blitz: Gems Puzzle",
     "posted_at": "2026-12-31T22:22:57.172963+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588321601110147082",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340391512645742",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "226cc6d8-845b-4799-ad4f-1dd2a58842d1",
     "name": "Double Number Merging",
@@ -648,45 +648,45 @@
     "posted_at": "2026-12-31T22:23:16.067679+00:00"
   },
   {
-    "hook": "HOOK_GLOBAL",
-    "message_id": "1588331487290204421",
-    "channel_id": "1587689770081853572",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340443412697234",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "02f12acb-cd51-41b1-a6df-c32ce4873235",
     "name": "Jelly Fit: Triangle Puzzle",
     "posted_at": "2026-12-31T23:02:16.454524+00:00"
   },
   {
-    "hook": "HOOK_GLOBAL",
-    "message_id": "1588331498766078107",
-    "channel_id": "1587689770081853572",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340495866662963",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "d6e0072e-95d6-4d02-bcb7-d2f2fb697c50",
     "name": "Draw Dots - Line Puzzle",
     "posted_at": "2026-12-31T23:02:19.582314+00:00"
   },
   {
-    "hook": "HOOK_GLOBAL",
-    "message_id": "1588331510048489514",
-    "channel_id": "1587689770081853572",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340547884548311",
+    "channel_id": "1588154948544364645",
     "site": "rewardflow",
     "offer_id": "6165dd96-6205-4ec5-9a38-5329ad4cb9c4",
     "name": "Umbrella Escape",
     "posted_at": "2026-12-31T23:02:22.080109+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588331520114954382",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340599931805777",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "44291293",
     "name": "Free My Cat",
     "posted_at": "2026-12-31T23:02:24.237379+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588331529401270444",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340652347752570",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "45750596",
     "name": "Monopoly Go!",
@@ -720,9 +720,9 @@
     "posted_at": "2026-12-31T23:02:33.439568+00:00"
   },
   {
-    "hook": "HOOK_US",
-    "message_id": "1588331567649001585",
-    "channel_id": "1587689587226976366",
+    "hook": "HOOK_GAMES",
+    "message_id": "1588340704487280764",
+    "channel_id": "1588154948544364645",
     "site": "cashinstyle",
     "offer_id": "44058431",
     "name": "Liquid Lab - Water Sort Puzzle",
