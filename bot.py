@@ -227,7 +227,8 @@ def main():
         unverified = is_casino(o) and not verified_casino(o)
         if unverified:
             hook = "WEBHOOK_STAFF"
-        if count.get(hook, 0) >= 3 or not os.environ.get(hook):
+        limit = 1 if hook == "WEBHOOK_STAFF" else 3  # unverified alerts: one per run (user, Dec 31)
+        if count.get(hook, 0) >= limit or not os.environ.get(hook):
             deferred += 1
             continue  # stays unseen for a later run
         try:
