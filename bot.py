@@ -40,6 +40,8 @@ VERIFIED_CASINOS = {
     "Acebet": ["acebet", "acebet.com"],
     "RustClash": ["rustclash", "rustclash.com"],
     "CSGORoll": ["csgoroll", "csgoroll.com"],
+    "SplashCoins": ["splashcoins", "splash coins", "splashcoins.com"],
+    "Lucky Bunny": ["lucky bunny", "luckybunny", "luckybunny.fun"],
 }
 POSTED_FILE = "posted-messages.json"
 
