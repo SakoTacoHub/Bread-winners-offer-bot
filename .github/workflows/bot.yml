@@ -1,0 +1,32 @@
+name: Offer bot
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: offer-bot
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests==2.32.3
+      - run: python3 bot.py
+        env:
+          HOOK_GAMES: ${{ secrets.HOOK_GAMES }}
+          HOOK_CASINO: ${{ secrets.HOOK_CASINO }}
+          HOOK_SUBSCRIPTION: ${{ secrets.HOOK_SUBSCRIPTION }}
+          HOOK_FINANCIAL: ${{ secrets.HOOK_FINANCIAL }}
+          HOOK_US: ${{ secrets.HOOK_US }}
+          HOOK_GLOBAL: ${{ secrets.HOOK_GLOBAL }}
+          WEBHOOK_STAFF: ${{ secrets.WEBHOOK_STAFF }}
+      - name: Remember what was posted
+        if: always()
+        run: |
+          [ -f seen.json ] || exit 0
+          git config user.name "offer-bot"
+          git config user.email "offer-bot@users.noreply.github.com"
+          git add seen.json
+          git diff --cached --quiet || (git commit -m "Update seen offers" && git push)
