@@ -5,7 +5,8 @@ SITES = {"sparkvey": "Sparkvey", "rewardflow": "RewardFlow", "earnquid": "EarnQu
          "cashinstyle": "CashInStyle", "bitrewards": "BitRewards"}
 ALL_PAGES = 1000  # fetch_offers stops by itself at the last page
 
-TYPES = [("CASINO", r"casino|sweeps|slots?\b|bingo|poker"),
+TYPES = [("CASINO", r"casino|sweeps|slots?\b|bingo|poker|wager|\bbet\b|betting|sportsbook|case opening|\bcases?\b|"
+                  r"bluegem|cases\.gg|acebet|rustclash|clash\.gg|csgoroll|hellcase|stake\.|roobet|rollbit|gamdom"),
          ("SUBSCRIPTION", r"subscri|trial"),
          ("GAMES", r"\bgames?\b|reach level|\blevel \d"),
          ("FINANCIAL", r"bank|invest|credit|loan|crypto|trading|deposit|money|saving|card\b|cash advance|"
@@ -40,10 +41,20 @@ def tracking(o):
         parts.append(f"{t['hold_days']}-day hold" + (" (varies)" if t.get("mixed_hold") else ""))
     return ", ".join(parts) or "See offer"
 
+KYC_RX = r"\bkyc\b|verify (your )?id|id verification|identity|\bssn\b|selfie"
+
+def needs_kyc(o):
+    text = f"{o['category'] or ''} {o.get('description') or ''} {o['name']}".lower()
+    if re.search(KYC_RX, text):
+        return True
+    # banks, brokerages, crypto, credit and real-money casinos always verify ID
+    fin = dict(TYPES)["FINANCIAL"].replace("deposit|", "").replace("money|", "")
+    return bool(re.search(fin, text) or re.search(dict(TYPES)["CASINO"], text))
+
 def message(site, o):
     hook, wide, _ = route(o)
     lines = [f"🎯 {o['name']}", f"🌐 {SITES[site]} " + ("🌍🇨🇦" if wide else "🇺🇸"),
-             f"💰 ${o['payout_usd']:,.2f}", f"💳 {cost(o['name'])}", f"⏱️ {tracking(o)}",
+             f"💰 ${o['payout_usd']:,.2f}", f"💳 {cost(o['name'])}", f"⏱️ {tracking(o)}"] + (["🪪 KYC required (ID check)"] if needs_kyc(o) else []) + [
              f"🔗 {o['url']}", "✅ React if it paid you", "🔁 Reversed? Report it in #reversal-reports"]
     if hook == "HOOK_CASINO":
         lines.append("⚠️ Adults only. Check your state's rules.")
