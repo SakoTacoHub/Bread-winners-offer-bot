@@ -21,7 +21,8 @@ def route(o):
     codes = [str(c).upper() for c in codes]
     canada = "CA" in codes
     wide = canada or len(codes) > 1 or bool(re.search(r"worldwide|multi.?geo|global", o["name"], re.I))
-    kind = next((k for k, rx in TYPES if re.search(rx, text)), "GLOBAL" if wide else "US")
+    # Canada / worldwide offers always go to Global first (user decision Dec 31)
+    kind = "GLOBAL" if wide else next((k for k, rx in TYPES if re.search(rx, text)), "US")
     return "HOOK_" + kind, wide, canada
 
 def cost(name):
