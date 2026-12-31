@@ -394,5 +394,86 @@
     "offer_id": "6ef3f5bb-e27b-4120-8f79-7771f8984785",
     "name": "myCashery: Earn Money",
     "posted_at": "2026-12-31T21:05:15.953115+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588312122671239239",
+    "channel_id": "1588004964544806954",
+    "site": "rewardflow",
+    "offer_id": "a5467b4c-605d-4dd8-8738-21b1263a3c5a",
+    "name": "Vegas Craze Casino",
+    "posted_at": "2026-12-31T21:45:19.621365+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588312132292972656",
+    "channel_id": "1588154948544364645",
+    "site": "cashinstyle",
+    "offer_id": "43514149",
+    "name": "Color Bolts Sort / iOS / US / CPE ",
+    "posted_at": "2026-12-31T21:45:21.874291+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588312141742473297",
+    "channel_id": "1588154948544364645",
+    "site": "cashinstyle",
+    "offer_id": "44059689",
+    "name": "Path Popper - Multi",
+    "posted_at": "2026-12-31T21:45:24.122993+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588312151473262727",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "44271359",
+    "name": "OneShot Pool",
+    "posted_at": "2026-12-31T21:45:26.483688+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588312161065893959",
+    "channel_id": "1588004964544806954",
+    "site": "cashinstyle",
+    "offer_id": "44057825",
+    "name": "Clues - Association Solitaire",
+    "posted_at": "2026-12-31T21:45:28.695498+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588312170737963108",
+    "channel_id": "1588154948544364645",
+    "site": "rewardflow",
+    "offer_id": "c047ae07-1173-4a0c-a4f6-22046615d9f6",
+    "name": "River Dash (Android)",
+    "posted_at": "2026-12-31T21:45:31.258295+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588312181097758771",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "42792542",
+    "name": "Hungry Shredder - Android - US - CPE",
+    "posted_at": "2026-12-31T21:45:33.508833+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588312190568501359",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "45810376",
+    "name": "Doomsday: Last Survivors",
+    "posted_at": "2026-12-31T21:45:35.738690+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588312199544176832",
+    "channel_id": "1588155659176644708",
+    "site": "cashinstyle",
+    "offer_id": "44310617",
+    "name": "Cleo AI: Cash Advance & Budget",
+    "posted_at": "2026-12-31T21:45:37.964728+00:00"
   }
 ]
