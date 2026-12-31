@@ -241,5 +241,158 @@
     "offer_id": "01a23cd0-94ec-76bd-82ed-7534a4bbc35e",
     "name": "Jackpota.com Social Casino - FTD",
     "posted_at": "2026-12-31T20:20:22.968426+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588301877823672505",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "01aab876-0df4-48d4-a761-fee0b00e1a56",
+    "name": "Puffer Pals: Logic Puzzles",
+    "posted_at": "2026-12-31T21:04:37.826494+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588301890876219434",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "f3cf3eb5-b1c6-4f37-9f4c-b4c7a5dcbbeb",
+    "name": "Tap Blast: Cube Crush",
+    "posted_at": "2026-12-31T21:04:40.121608+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588301901181485128",
+    "channel_id": "1588004964544806954",
+    "site": "rewardflow",
+    "offer_id": "b2dd0638-1785-4df2-abcc-9e028afdde5b",
+    "name": "Mahjong Serenity: Tile Match",
+    "posted_at": "2026-12-31T21:04:42.571957+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588301910899826771",
+    "channel_id": "1588004964544806954",
+    "site": "rewardflow",
+    "offer_id": "aaa51c62-8db1-4117-9b7e-157010382de7",
+    "name": "Pin Spin! Wheel Challenge",
+    "posted_at": "2026-12-31T21:04:45.049520+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588301921033261058",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "8933dfed-d50f-4180-8a48-71fbeda7fe8d",
+    "name": "Gobble Swirl: Swallow It All",
+    "posted_at": "2026-12-31T21:04:47.384143+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588301931116372139",
+    "channel_id": "1588004964544806954",
+    "site": "rewardflow",
+    "offer_id": "0b7397fd-aa76-41bc-bfe2-7f85d7920000",
+    "name": "Cherry Gold Casino",
+    "posted_at": "2026-12-31T21:04:49.825960+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588301941186887822",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "45826779",
+    "name": "Monopoly Go!",
+    "posted_at": "2026-12-31T21:04:52.147789+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588301950850568272",
+    "channel_id": "1588154948544364645",
+    "site": "rewardflow",
+    "offer_id": "ab88ab9f-fbbe-46a1-a70e-7abc91ba13ac",
+    "name": "Aqua Sort",
+    "posted_at": "2026-12-31T21:04:54.437795+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588301960321437736",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "45826921",
+    "name": "Time Master",
+    "posted_at": "2026-12-31T21:04:56.658774+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588301969804763176",
+    "channel_id": "1588154948544364645",
+    "site": "cashinstyle",
+    "offer_id": "42143598",
+    "name": "Cat Garden Merge",
+    "posted_at": "2026-12-31T21:04:58.936894+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588301979044814959",
+    "channel_id": "1588154948544364645",
+    "site": "rewardflow",
+    "offer_id": "99384bdd-636b-4c1c-8643-ba858cf17e7f",
+    "name": "Link Dots",
+    "posted_at": "2026-12-31T21:05:01.214697+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588301988595113985",
+    "channel_id": "1588155659176644708",
+    "site": "rewardflow",
+    "offer_id": "133eed58-4000-41eb-9f42-5b1eca36967c",
+    "name": "Chime",
+    "posted_at": "2026-12-31T21:05:03.530253+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588301998963564717",
+    "channel_id": "1587689587226976366",
+    "site": "rewardflow",
+    "offer_id": "08167979-2883-4920-8c1e-9360eff2e401",
+    "name": "Treasure Push Party",
+    "posted_at": "2026-12-31T21:05:06.024086+00:00"
+  },
+  {
+    "hook": "HOOK_SUBSCRIPTION",
+    "message_id": "1588302009302384811",
+    "channel_id": "1588155415961534576",
+    "site": "rewardflow",
+    "offer_id": "a090da12-36c3-4353-8ff1-cc1dedcfeaa8",
+    "name": "trainwell",
+    "posted_at": "2026-12-31T21:05:08.849167+00:00"
+  },
+  {
+    "hook": "HOOK_CASINO",
+    "message_id": "1588302020949844079",
+    "channel_id": "1588155171828142131",
+    "site": "rewardflow",
+    "offer_id": "752be500-4a95-4792-a87f-d9986a080d22",
+    "name": "Spree",
+    "posted_at": "2026-12-31T21:05:11.149402+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588302030319915019",
+    "channel_id": "1588155659176644708",
+    "site": "rewardflow",
+    "offer_id": "3b7d015c-3ec9-4ab9-8bdc-96fae5b47e18",
+    "name": "JustPlay",
+    "posted_at": "2026-12-31T21:05:13.480461+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588302040411676677",
+    "channel_id": "1588155659176644708",
+    "site": "rewardflow",
+    "offer_id": "6ef3f5bb-e27b-4120-8f79-7771f8984785",
+    "name": "myCashery: Earn Money",
+    "posted_at": "2026-12-31T21:05:15.953115+00:00"
   }
 ]
