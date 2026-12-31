@@ -41,20 +41,33 @@ def tracking(o):
         parts.append(f"{t['hold_days']}-day hold" + (" (varies)" if t.get("mixed_hold") else ""))
     return ", ".join(parts) or "See offer"
 
-KYC_RX = r"\bkyc\b|verify (your )?id|id verification|identity|\bssn\b|selfie"
+KYC_WORD = r"\bkyc\b|verify (your )?(id|identity)|id verification|identity verification|selfie|\bssn\b"
+KYC_LATE = r"withdraw|redeem|redemption|cash ?out|payout|prize"
+KYC_EARLY = r"register|sign ?up|signup|open (an )?account|apply|approv|first deposit|onboard"
 
-def needs_kyc(o):
+def kyc_label(o):
+    """Say when ID is checked. Uses the offer's own words first; otherwise the usual rule for that kind of offer."""
     text = f"{o['category'] or ''} {o.get('description') or ''} {o['name']}".lower()
-    if re.search(KYC_RX, text):
-        return True
-    # banks, brokerages, crypto, credit and real-money casinos always verify ID
-    fin = dict(TYPES)["FINANCIAL"].replace("deposit|", "").replace("money|", "")
-    return bool(re.search(fin, text) or re.search(dict(TYPES)["CASINO"], text))
+    casino = re.search(dict(TYPES)["CASINO"], text)
+    fin = re.search(dict(TYPES)["FINANCIAL"].replace("deposit|", "").replace("money|", ""), text)
+    m = re.search(KYC_WORD, text)
+    if m:
+        near = text[max(0, m.start() - 40): m.end() + 40]
+        if re.search(KYC_LATE, near):
+            return "KYC to withdraw"
+        if re.search(KYC_EARLY, near) or fin:
+            return "KYC at signup"
+        return "KYC to withdraw (usual for casinos)" if casino else "KYC required (offer says so)"
+    if casino:
+        return "KYC to withdraw (usual for casinos/sweeps)"
+    if fin:
+        return "KYC at signup (ID check to open the account)"
+    return None
 
 def message(site, o):
     hook, wide, _ = route(o)
     lines = [f"🎯 {o['name']}", f"🌐 {SITES[site]} " + ("🌍🇨🇦" if wide else "🇺🇸"),
-             f"💰 ${o['payout_usd']:,.2f}", f"💳 {cost(o['name'])}", f"⏱️ {tracking(o)}"] + (["🪪 KYC required (ID check)"] if needs_kyc(o) else []) + [
+             f"💰 ${o['payout_usd']:,.2f}", f"💳 {cost(o['name'])}", f"⏱️ {tracking(o)}"] + ([f"🪪 {kyc_label(o)}"] if kyc_label(o) else []) + [
              f"🔗 {o['url']}", "✅ React if it paid you", "🔁 Reversed? Report it in #reversal-reports"]
     if hook == "HOOK_CASINO":
         lines.append("⚠️ Adults only. Check your state's rules.")
