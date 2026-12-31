@@ -8,7 +8,11 @@ ALL_PAGES = 1000  # fetch_offers stops by itself at the last page
 TYPES = [("CASINO", r"casino|sweeps|slots?\b|bingo|poker"),
          ("SUBSCRIPTION", r"subscri|trial"),
          ("GAMES", r"\bgames?\b|reach level|\blevel \d"),
-         ("FINANCIAL", r"bank|invest|credit|loan|crypto|trading|deposit|money|saving|sofi|chime")]
+         ("FINANCIAL", r"bank|invest|credit|loan|crypto|trading|deposit|money|saving|card\b|cash advance|"
+                  r"sofi|chime|yendo|ark7|stash|acorns|robinhood|webull|moomoo|public\.com|m1 finance|betterment|"
+                  r"kikoff|self financial|credit karma|experian|dave\b|brigit|empower|albert|varo|current\b|"
+                  r"cash app|paypal|venmo|upgrade|mission lane|possible finance|grow credit|coinbase|kraken|"
+                  r"uphold|crypto\.com|gemini|wealthfront|fundrise|masterworks|bilt|aspiration|one finance|step\b")]
 
 def route(o):
     # Sparkvey has no category, so its description is used instead
