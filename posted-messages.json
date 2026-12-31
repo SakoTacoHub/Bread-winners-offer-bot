@@ -763,5 +763,68 @@
     "offer_id": "c5990b3d-9da9-41ba-ae2f-4ef3356991f1",
     "name": "Figure Markets",
     "posted_at": "2026-12-31T23:02:44.731469+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588339273051013143",
+    "channel_id": "1588004964544806954",
+    "site": "rewardflow",
+    "offer_id": "add2ab8e-2b18-4cfc-b97c-c3983f569588",
+    "name": "Slots Rush: Vegas Casino Slots",
+    "posted_at": "2026-12-31T23:33:12.851840+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588339282995580958",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "44058595",
+    "name": "Liquid Lab - Water Sort Puzzle",
+    "posted_at": "2026-12-31T23:33:15.141057+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588339292646678729",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "44738911",
+    "name": "Free My Cat",
+    "posted_at": "2026-12-31T23:33:17.428700+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588339302193037482",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "44297207",
+    "name": "Mahjong Serenity",
+    "posted_at": "2026-12-31T23:33:19.651590+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339311764447292",
+    "channel_id": "1588154948544364645",
+    "site": "cashinstyle",
+    "offer_id": "43343172",
+    "name": "MyGym - Multi",
+    "posted_at": "2026-12-31T23:33:21.939295+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339321176330372",
+    "channel_id": "1588154948544364645",
+    "site": "cashinstyle",
+    "offer_id": "45357577",
+    "name": "Block King Puzzle /IOS/ US/CPE/ 1012",
+    "posted_at": "2026-12-31T23:33:24.232300+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588339330835816538",
+    "channel_id": "1588154948544364645",
+    "site": "cashinstyle",
+    "offer_id": "44618211",
+    "name": "Triple Zen: Match 3 Tiles",
+    "posted_at": "2026-12-31T23:33:26.489926+00:00"
   }
 ]
