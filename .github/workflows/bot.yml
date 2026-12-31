@@ -25,8 +25,10 @@ jobs:
       - name: Remember what was posted
         if: always()
         run: |
-          [ -f seen.json ] || exit 0
+          [ -f seen.json ] || [ -f posted-messages.json ] || exit 0
           git config user.name "offer-bot"
           git config user.email "offer-bot@users.noreply.github.com"
-          git add seen.json
+          for f in seen.json posted-messages.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           git diff --cached --quiet || (git commit -m "Update seen offers" && git push)

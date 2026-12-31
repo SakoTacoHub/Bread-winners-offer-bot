@@ -1,0 +1,47 @@
+[
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588272539715506329",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "ba3cb150-238d-4db9-b5bd-88d766286d0b",
+    "name": "BlueGem",
+    "posted_at": "2026-12-31T19:08:02.316720+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588272540772466883",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "23141147-75b9-4792-9b2b-7e46f82cbbeb",
+    "name": "Cases.gg",
+    "posted_at": "2026-12-31T19:08:02.536235+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588272541909131326",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "3520b67e-e990-4821-ac22-f71806e998a2",
+    "name": "Acebet",
+    "posted_at": "2026-12-31T19:08:02.760149+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588272542899109898",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "46174cc0-486d-4c7d-826f-b8a3bb729a98",
+    "name": "RustClash",
+    "posted_at": "2026-12-31T19:08:02.969831+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588272544014803136",
+    "channel_id": "1588004964544806954",
+    "site": "rewardflow",
+    "offer_id": "9f069ccf-7adf-461a-a698-efb5e67fcbf6",
+    "name": "Clash.gg",
+    "posted_at": "2026-12-31T19:08:03.290714+00:00"
+  }
+]
