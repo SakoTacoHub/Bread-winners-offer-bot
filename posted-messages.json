@@ -475,5 +475,176 @@
     "offer_id": "44310617",
     "name": "Cleo AI: Cash Advance & Budget",
     "posted_at": "2026-12-31T21:45:37.964728+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588321498316279859",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "eaf3b3d5-1dbb-4b00-bf9d-f16e77e26f1e",
+    "name": "Match Duel: Fruit Puzzle Duels",
+    "posted_at": "2026-12-31T22:22:34.856757+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588321507224985692",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "cfad9431-b17c-499c-ac7d-fb9dd7e14b04",
+    "name": "Tap Blast: Cube Crush",
+    "posted_at": "2026-12-31T22:22:37.078298+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588321516687327333",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "1286dc19-d9bf-49aa-962b-6f62ceb4c722",
+    "name": "Jelly Fit: Triangle Puzzle",
+    "posted_at": "2026-12-31T22:22:39.235441+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588321525746901087",
+    "channel_id": "1588004964544806954",
+    "site": "rewardflow",
+    "offer_id": "c67fb32c-2631-496d-998d-402948b3d813",
+    "name": "Clues - Association Solitaire",
+    "posted_at": "2026-12-31T22:22:41.399228+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588321534857052211",
+    "channel_id": "1588004964544806954",
+    "site": "rewardflow",
+    "offer_id": "f41df095-acce-4401-8c7c-f882c8440fa5",
+    "name": "Slots of Vegas",
+    "posted_at": "2026-12-31T22:22:43.560949+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588321543857897657",
+    "channel_id": "1588004964544806954",
+    "site": "rewardflow",
+    "offer_id": "26673ecd-8bed-4a19-9f97-540b8920422f",
+    "name": "Slots of Vegas",
+    "posted_at": "2026-12-31T22:22:45.722719+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588321552938573904",
+    "channel_id": "1588154948544364645",
+    "site": "rewardflow",
+    "offer_id": "9136eeeb-5bc0-4957-8e14-2ce3db3dbba0",
+    "name": "Cook & Merge",
+    "posted_at": "2026-12-31T22:22:48.347322+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588321563806011520",
+    "channel_id": "1588154948544364645",
+    "site": "rewardflow",
+    "offer_id": "952a468a-1aa5-4ff9-a07e-cb296ea347b9",
+    "name": "Aqua Sort",
+    "posted_at": "2026-12-31T22:22:50.570471+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588321573268365362",
+    "channel_id": "1588154948544364645",
+    "site": "rewardflow",
+    "offer_id": "f65fc58a-5962-4dc9-b9e0-1e70574c5dae",
+    "name": "Link Dots",
+    "posted_at": "2026-12-31T22:22:52.761051+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588321582575783997",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "43588603",
+    "name": "Color Bolts Sort",
+    "posted_at": "2026-12-31T22:22:54.974418+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588321591723294810",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "44072175",
+    "name": "Block Blitz: Gems Puzzle",
+    "posted_at": "2026-12-31T22:22:57.172963+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588321601110147082",
+    "channel_id": "1587689587226976366",
+    "site": "rewardflow",
+    "offer_id": "226cc6d8-845b-4799-ad4f-1dd2a58842d1",
+    "name": "Double Number Merging",
+    "posted_at": "2026-12-31T22:22:59.381001+00:00"
+  },
+  {
+    "hook": "HOOK_CASINO",
+    "message_id": "1588321609935102054",
+    "channel_id": "1588155171828142131",
+    "site": "rewardflow",
+    "offer_id": "2af5d8e8-b818-4fd7-804d-4a2fbdbe972c",
+    "name": "High 5 Casino",
+    "posted_at": "2026-12-31T22:23:01.560909+00:00"
+  },
+  {
+    "hook": "HOOK_CASINO",
+    "message_id": "1588321619602968729",
+    "channel_id": "1588155171828142131",
+    "site": "rewardflow",
+    "offer_id": "c492cd87-5d19-48a2-8c9d-0e8c62654d9e",
+    "name": "McLuck Casino: Jackpot Slots",
+    "posted_at": "2026-12-31T22:23:03.848976+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588321629300195410",
+    "channel_id": "1588155659176644708",
+    "site": "rewardflow",
+    "offer_id": "80ea2907-d7b2-4e93-a03e-b469cbf79d86",
+    "name": "Current",
+    "posted_at": "2026-12-31T22:23:06.165833+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588321638863216792",
+    "channel_id": "1588155659176644708",
+    "site": "rewardflow",
+    "offer_id": "4a136596-42ad-49d7-837d-4e4361a71700",
+    "name": "Stash",
+    "posted_at": "2026-12-31T22:23:08.421024+00:00"
+  },
+  {
+    "hook": "HOOK_CASINO",
+    "message_id": "1588321652477923429",
+    "channel_id": "1588155171828142131",
+    "site": "rewardflow",
+    "offer_id": "07da33a4-155d-40b4-a294-9c72b0ce9515",
+    "name": "Wow Vegas",
+    "posted_at": "2026-12-31T22:23:11.749497+00:00"
+  },
+  {
+    "hook": "HOOK_FINANCIAL",
+    "message_id": "1588321662099783762",
+    "channel_id": "1588155659176644708",
+    "site": "rewardflow",
+    "offer_id": "97495d1c-e486-4bd6-a85f-6b61b0182f36",
+    "name": "Crypto.com: Trade Every Market",
+    "posted_at": "2026-12-31T22:23:13.897803+00:00"
+  },
+  {
+    "hook": "HOOK_SUBSCRIPTION",
+    "message_id": "1588321671176261715",
+    "channel_id": "1588155415961534576",
+    "site": "rewardflow",
+    "offer_id": "00cbffc3-6fcf-40b1-a6fb-468d29f3ead2",
+    "name": "Monarch",
+    "posted_at": "2026-12-31T22:23:16.067679+00:00"
   }
 ]
