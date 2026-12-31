@@ -151,5 +151,95 @@
     "offer_id": "44740306",
     "name": "Firstcard – Get Approved to Build Credit",
     "posted_at": "2026-12-31T19:37:15.406009+00:00"
+  },
+  {
+    "hook": "HOOK_GLOBAL",
+    "message_id": "1588290659306049606",
+    "channel_id": "1587689770081853572",
+    "site": "rewardflow",
+    "offer_id": "2033a317-6d74-44cc-ba18-6542dc81233f",
+    "name": "Lootup.me - LevelUP & Earn - Multi-Reward",
+    "posted_at": "2026-12-31T20:20:02.288874+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588290668571267299",
+    "channel_id": "1588004964544806954",
+    "site": "cashinstyle",
+    "offer_id": "45349285",
+    "name": "Big Card Solitaire / Android / US / CPE",
+    "posted_at": "2026-12-31T20:20:04.476378+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588290677970571457",
+    "channel_id": "1588154948544364645",
+    "site": "cashinstyle",
+    "offer_id": "43782184",
+    "name": "Free My Cat - Android",
+    "posted_at": "2026-12-31T20:20:06.793015+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588290687424798901",
+    "channel_id": "1587689587226976366",
+    "site": "rewardflow",
+    "offer_id": "44af4071-23c8-43bc-821f-741abe33e9c6",
+    "name": "Chaos Crusier - Android",
+    "posted_at": "2026-12-31T20:20:08.966861+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588290696618709056",
+    "channel_id": "1588154948544364645",
+    "site": "cashinstyle",
+    "offer_id": "45349808",
+    "name": "Crypto Magnet / Android / US / CPE",
+    "posted_at": "2026-12-31T20:20:11.351861+00:00"
+  },
+  {
+    "hook": "HOOK_GAMES",
+    "message_id": "1588290706630250528",
+    "channel_id": "1588154948544364645",
+    "site": "cashinstyle",
+    "offer_id": "45087603",
+    "name": "Merge Blast Number / iOS / US / CPE",
+    "posted_at": "2026-12-31T20:20:13.700834+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588290716398784712",
+    "channel_id": "1587689587226976366",
+    "site": "cashinstyle",
+    "offer_id": "45925078",
+    "name": "Farkle Dice Roll",
+    "posted_at": "2026-12-31T20:20:15.873876+00:00"
+  },
+  {
+    "hook": "HOOK_US",
+    "message_id": "1588290725777248439",
+    "channel_id": "1587689587226976366",
+    "site": "rewardflow",
+    "offer_id": "a937e4e1-1bad-4206-847e-b9486b1ce8e0",
+    "name": "Screw Out 3D: Nut Sort Jam",
+    "posted_at": "2026-12-31T20:20:18.137024+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588290735252176998",
+    "channel_id": "1588004964544806954",
+    "site": "bitrewards",
+    "offer_id": "01a2a4b5-1a72-7b88-be90-2a3a28334fbc",
+    "name": "Punt",
+    "posted_at": "2026-12-31T20:20:20.607705+00:00"
+  },
+  {
+    "hook": "WEBHOOK_STAFF",
+    "message_id": "1588290745448669269",
+    "channel_id": "1588004964544806954",
+    "site": "bitrewards",
+    "offer_id": "01a23cd0-94ec-76bd-82ed-7534a4bbc35e",
+    "name": "Jackpota.com Social Casino - FTD",
+    "posted_at": "2026-12-31T20:20:22.968426+00:00"
   }
 ]
