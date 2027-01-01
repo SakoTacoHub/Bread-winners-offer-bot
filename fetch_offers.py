@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Read public, logged-out offer lists. Requires only: pip install requests."""
+"""Read offer lists from supported GPT sites. Requires only: pip install requests.
+
+Most sites expose a public, logged-out list. EarnLynx does not: set EARNLYNX_EMAIL
+and EARNLYNX_PASSWORD, or EARNLYNX_SESSION_COOKIE, before fetching that site.
+"""
 import argparse
 import copy
 import json
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -10,6 +15,13 @@ from pathlib import Path
 from urllib.parse import quote
 
 import requests
+
+EARNLYNX_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+               "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+EARNLYNX_COOKIE_NAMES = (
+    "better-auth.session_token",
+    "__Secure-better-auth.session_token",
+)
 
 
 def call(method, url, **kwargs):
@@ -89,6 +101,132 @@ def bitrewards(pages):
     return paged(fetch, pages)
 
 
+def _earnlynx_list(data, *keys):
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        for key in keys:
+            value = data.get(key)
+            if isinstance(value, list):
+                return value
+        nested = data.get("json")
+        if nested is not None and nested is not data:
+            return _earnlynx_list(nested, *keys)
+    raise RuntimeError("EarnLynx returned an unexpected offer list")
+
+
+def _earnlynx_trpc(session, path):
+    """Call a logged-in EarnLynx tRPC query. Auth is checked before input parsing."""
+    url = f"https://earnlynx.com/api/trpc/{path}"
+    last_error = None
+    for params in (None,
+                   {"input": json.dumps({"json": None}, separators=(",", ":"))},
+                   {"input": json.dumps({"json": {}}, separators=(",", ":"))}):
+        r = session.get(url, params=params, timeout=90)
+        if r.status_code == 401:
+            raise RuntimeError("EarnLynx login expired or was rejected")
+        try:
+            payload = r.json()
+        except ValueError as e:
+            last_error = e
+            continue
+        if isinstance(payload, list):
+            payload = payload[0] if payload else {}
+        if isinstance(payload, dict) and payload.get("error"):
+            err = payload["error"]
+            message = ""
+            if isinstance(err, dict):
+                message = str((err.get("json") or err).get("message") or err)
+            last_error = RuntimeError(f"EarnLynx {path} failed: {message or r.status_code}")
+            # Wrong/missing input shape: try the next form. Auth errors stop immediately.
+            if r.status_code in (400, 404) or "input" in message.lower():
+                continue
+            raise last_error
+        r.raise_for_status()
+        data = payload.get("result", payload) if isinstance(payload, dict) else payload
+        if isinstance(data, dict) and "data" in data:
+            data = data["data"]
+        if isinstance(data, dict) and "json" in data:
+            data = data["json"]
+        return data
+    if last_error:
+        raise last_error
+    raise RuntimeError(f"EarnLynx {path} failed")
+
+
+def earnlynx_configured():
+    cookie = os.environ.get("EARNLYNX_SESSION_COOKIE", "").strip()
+    email = os.environ.get("EARNLYNX_EMAIL", "").strip()
+    password = os.environ.get("EARNLYNX_PASSWORD", "").strip()
+    return bool(cookie or (email and password))
+
+
+def earnlynx_session():
+    """Log into EarnLynx. Needs EARNLYNX_SESSION_COOKIE or email + password."""
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": EARNLYNX_UA,
+        "Accept": "application/json",
+        "Origin": "https://earnlynx.com",
+        "Referer": "https://earnlynx.com/sign-in",
+    })
+    cookie = os.environ.get("EARNLYNX_SESSION_COOKIE", "").strip()
+    email = os.environ.get("EARNLYNX_EMAIL", "").strip()
+    password = os.environ.get("EARNLYNX_PASSWORD", "").strip()
+    if cookie:
+        if "=" in cookie:
+            session.headers["Cookie"] = cookie
+        else:
+            for name in EARNLYNX_COOKIE_NAMES:
+                session.cookies.set(name, cookie, domain="earnlynx.com", path="/")
+    elif email and password:
+        r = session.post("https://earnlynx.com/api/auth/sign-in/email",
+                         json={"email": email, "password": password}, timeout=90)
+        if r.status_code >= 400:
+            raise RuntimeError("EarnLynx email/password login failed")
+        token = None
+        try:
+            body = r.json()
+        except ValueError:
+            body = {}
+        if isinstance(body, dict):
+            token = body.get("token")
+        if token and not any(session.cookies.get(name) for name in EARNLYNX_COOKIE_NAMES):
+            for name in EARNLYNX_COOKIE_NAMES:
+                session.cookies.set(name, token, domain="earnlynx.com", path="/")
+    else:
+        raise RuntimeError("EarnLynx needs EARNLYNX_EMAIL and EARNLYNX_PASSWORD, "
+                           "or EARNLYNX_SESSION_COOKIE")
+    check = session.get("https://earnlynx.com/api/auth/get-session", timeout=90)
+    check.raise_for_status()
+    try:
+        info = check.json()
+    except ValueError:
+        info = None
+    if not info:
+        raise RuntimeError("EarnLynx session was not accepted")
+    return session
+
+
+def earnlynx(pages):
+    session = earnlynx_session()
+    tasks = _earnlynx_list(_earnlynx_trpc(session, "task.list"),
+                           "tasks", "items", "data", "offers")
+    walls = _earnlynx_list(_earnlynx_trpc(session, "wallOffer.list"),
+                           "wallOffers", "offers", "items", "data")
+    items = []
+    for task in tasks:
+        row = dict(task)
+        row["_kind"] = "task"
+        row.setdefault("provider", "earnlynx")
+        items.append(row)
+    for offer in walls:
+        row = dict(offer)
+        row["_kind"] = "wall"
+        items.append(row)
+    return {"tasks": tasks, "wallOffers": walls}, items
+
+
 def normalize(site, o):
     n = dict(site=site, id=None, name=None, payout_usd=None, cost=None,
              category=None, devices=[], countries=None, tracking_time=None, url=None)
@@ -128,7 +266,24 @@ def normalize(site, o):
                  payout_usd=money(o.get("reward"), 1000),
                  category=o.get("category"), devices=o.get("devices") or [],
                  url=f"https://bitrewards.gg/offers?modal=offer&offer-id={enc(o['id'])}")
-    n["description"] = o.get("description")
+    elif site == "earnlynx":
+        kind = o.get("_kind") or ("wall" if o.get("provider") not in (None, "", "earnlynx") else "task")
+        provider = o.get("provider") or "earnlynx"
+        countries = o.get("countries")
+        if isinstance(countries, str):
+            countries = [countries]
+        if countries is None and o.get("country"):
+            countries = [o.get("country")]
+        n.update(id=f"{kind}:{provider}:{o['id']}", name=o.get("name"),
+                 payout_usd=money(o.get("reward"), 1000),  # 1,000 points = $1
+                 category=o.get("category") or o.get("categories"),
+                 devices=o.get("devices") or [],
+                 countries=countries,
+                 url="https://earnlynx.com/dashboard/tasks")
+    description = o.get("description")
+    if site == "earnlynx" and o.get("instructions"):
+        description = "\n".join(part for part in (description, o.get("instructions")) if part)
+    n["description"] = description
     if o.get("provider"):
         n["provider"] = o["provider"]
     return n
@@ -136,7 +291,7 @@ def normalize(site, o):
 
 FETCHERS = {
     "sparkvey": sparkvey, "rewardflow": rewardflow, "earnquid": earnquid,
-    "cashinstyle": cashinstyle, "bitrewards": bitrewards,
+    "cashinstyle": cashinstyle, "bitrewards": bitrewards, "earnlynx": earnlynx,
 }
 
 
@@ -145,6 +300,10 @@ def fetch_site(site, pages=1, save_samples=False):
     if save_samples:
         # Prefer two small samples with different country availability when possible.
         chosen = items[:2]
+        if site == "earnlynx":
+            task = next((o for o in items if o.get("_kind") == "task"), None)
+            wall = next((o for o in items if o.get("_kind") == "wall"), None)
+            chosen = [o for o in (task, wall) if o is not None] or items[:2]
         if site == "rewardflow":
             ca = next((o for o in items if 1 < len(o.get("countries") or []) <= 10
                        and "CA" in o["countries"]), None)
@@ -154,7 +313,7 @@ def fetch_site(site, pages=1, save_samples=False):
         chosen = copy.deepcopy(chosen)
         for o in chosen:
             # Affiliate start links contain publisher identifiers; keep site links instead.
-            for k in ("click_url", "signed_url", "tracking_link"):
+            for k in ("click_url", "signed_url", "tracking_link", "link"):
                 o.pop(k, None)
             for k, v in list(o.items()):
                 if isinstance(v, str) and len(v) > 300 and k not in ("image", "image_url", "imageUrl", "iconUrl", "providerIcon"):
@@ -171,6 +330,13 @@ def fetch_site(site, pages=1, save_samples=False):
             sample = chosen
         elif site == "cashinstyle":
             sample = {"not_started_offers_list": chosen}
+        elif site == "earnlynx":
+            sample = {
+                "tasks": [o for o in chosen if o.get("_kind") == "task"],
+                "wallOffers": [o for o in chosen if o.get("_kind") == "wall"],
+            }
+            if not sample["tasks"] and not sample["wallOffers"]:
+                sample = {"tasks": chosen, "wallOffers": []}
         else:
             sample = {"result": {"data": {"json": {
                 "offers": chosen, "count": data["result"]["data"]["json"]["count"]}}}}
@@ -197,7 +363,7 @@ def main():
 
     failed = False
     results = {}
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         for site, offers, error in pool.map(run, FETCHERS):
             results[site] = offers
             if error:

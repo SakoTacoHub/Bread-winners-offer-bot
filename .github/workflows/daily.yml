@@ -16,3 +16,6 @@ jobs:
       - run: python3 daily.py
         env:
           HOOK_HOT: ${{ secrets.HOOK_HOT }}
+          EARNLYNX_EMAIL: ${{ secrets.EARNLYNX_EMAIL }}
+          EARNLYNX_PASSWORD: ${{ secrets.EARNLYNX_PASSWORD }}
+          EARNLYNX_SESSION_COOKIE: ${{ secrets.EARNLYNX_SESSION_COOKIE }}

@@ -22,6 +22,9 @@ jobs:
           HOOK_US: ${{ secrets.HOOK_US }}
           HOOK_GLOBAL: ${{ secrets.HOOK_GLOBAL }}
           WEBHOOK_STAFF: ${{ secrets.WEBHOOK_STAFF }}
+          EARNLYNX_EMAIL: ${{ secrets.EARNLYNX_EMAIL }}
+          EARNLYNX_PASSWORD: ${{ secrets.EARNLYNX_PASSWORD }}
+          EARNLYNX_SESSION_COOKIE: ${{ secrets.EARNLYNX_SESSION_COOKIE }}
       - name: Remember what was posted
         if: always()
         run: |
