@@ -1,10 +1,21 @@
 import json, os, re, time, unicodedata, requests
 from datetime import datetime, timezone
-from fetch_offers import fetch_site
+from fetch_offers import (arcrewards_configured, cashtask_configured,
+                          earnlynx_configured, fetch_site)
 import classify
 
 SITES = {"sparkvey": "Sparkvey", "rewardflow": "RewardFlow", "earnquid": "EarnQuid",
-         "cashinstyle": "CashInStyle", "bitrewards": "BitRewards"}
+         "cashinstyle": "CashInStyle", "bitrewards": "BitRewards", "earnlynx": "EarnLynx",
+         "cashinly": "Cashinly", "gemsloot": "GemsLoot", "arcrewards": "Arc Rewards",
+         "earnflow": "EarnFlow", "earnit": "EarnIt", "cashtask": "CashTask"}
+LOGIN_SITES = {
+    "earnlynx": (earnlynx_configured,
+                 "EARNLYNX_EMAIL and EARNLYNX_PASSWORD, or EARNLYNX_SESSION_COOKIE"),
+    "arcrewards": (arcrewards_configured,
+                   "ARCREWARDS_EMAIL and ARCREWARDS_PASSWORD, or ARCREWARDS_SESSION_COOKIE"),
+    "cashtask": (cashtask_configured,
+                 "CASHTASK_EMAIL and CASHTASK_PASSWORD, or CASHTASK_SESSION_COOKIE"),
+}
 ALL_PAGES = 1000  # fetch_offers stops by itself at the last page
 
 TYPES = [("CASINO", r"casino|sweeps|slots?\b|bingo|poker|wager|\bbet\b|betting|sportsbook|case opening|\bcases?\b|"
@@ -308,7 +319,12 @@ def main():
         seen = {}
     fetched = {}
     failures = []
-    for key, name in SITES.items():
+    active_sites = dict(SITES)
+    for key, (configured, hint) in LOGIN_SITES.items():
+        if not configured():
+            active_sites.pop(key, None)
+            print(f"{key}: skipped (set {hint})")
+    for key, name in active_sites.items():
         try:
             offers = fetch_site(key, ALL_PAGES)
             if not offers:
@@ -319,7 +335,7 @@ def main():
     # Learn game titles from every site before routing any offer
     set_known_games(fetched)
     new = []
-    for key, name in SITES.items():
+    for key, name in active_sites.items():
         if key not in fetched:
             e = next(err for k, _, err in failures if k == key)
             print(key, "failed:", type(e).__name__)
