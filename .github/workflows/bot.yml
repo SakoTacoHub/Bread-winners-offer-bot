@@ -9,7 +9,7 @@ concurrency: offer-bot
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - run: pip install requests==2.32.3
@@ -25,6 +25,12 @@ jobs:
           EARNLYNX_EMAIL: ${{ secrets.EARNLYNX_EMAIL }}
           EARNLYNX_PASSWORD: ${{ secrets.EARNLYNX_PASSWORD }}
           EARNLYNX_SESSION_COOKIE: ${{ secrets.EARNLYNX_SESSION_COOKIE }}
+          ARCREWARDS_EMAIL: ${{ secrets.ARCREWARDS_EMAIL }}
+          ARCREWARDS_PASSWORD: ${{ secrets.ARCREWARDS_PASSWORD }}
+          ARCREWARDS_SESSION_COOKIE: ${{ secrets.ARCREWARDS_SESSION_COOKIE }}
+          CASHTASK_EMAIL: ${{ secrets.CASHTASK_EMAIL }}
+          CASHTASK_PASSWORD: ${{ secrets.CASHTASK_PASSWORD }}
+          CASHTASK_SESSION_COOKIE: ${{ secrets.CASHTASK_SESSION_COOKIE }}
       - name: Remember what was posted
         if: always()
         run: |

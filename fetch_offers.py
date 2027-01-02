@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Read offer lists from supported GPT sites. Requires only: pip install requests.
 
-Most sites expose a public, logged-out list. EarnLynx does not: set EARNLYNX_EMAIL
-and EARNLYNX_PASSWORD, or EARNLYNX_SESSION_COOKIE, before fetching that site.
+Most sites expose a public, logged-out list. EarnLynx, Arc Rewards, and CashTask
+need a login: set SITE_EMAIL and SITE_PASSWORD, or SITE_SESSION_COOKIE.
 """
 import argparse
 import copy
 import json
 import os
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -227,6 +228,300 @@ def earnlynx(pages):
     return {"tasks": tasks, "wallOffers": walls}, items
 
 
+def site_auth_configured(prefix):
+    cookie = os.environ.get(f"{prefix}_SESSION_COOKIE", "").strip()
+    email = os.environ.get(f"{prefix}_EMAIL", "").strip()
+    password = os.environ.get(f"{prefix}_PASSWORD", "").strip()
+    return bool(cookie or (email and password))
+
+
+def _apply_cookie(session, cookie, domain, names=()):
+    if "=" in cookie:
+        session.headers["Cookie"] = cookie
+        return
+    for name in names or ("session",):
+        session.cookies.set(name, cookie, domain=domain, path="/")
+
+
+def cashinly(pages):
+    """Public Cashinly catalog from the site's Supabase offers table."""
+    key = "sb_publishable_RvJxfw8KfbLCxX4kbcwX9A_3NV-Aqce"
+    headers = {"apikey": key, "Authorization": f"Bearer {key}"}
+    r = requests.get(
+        "https://vqzxzthalwbfjmvnzfbc.supabase.co/rest/v1/offers",
+        params={"select": "*", "active": "eq.true"},
+        headers=headers, timeout=90)
+    r.raise_for_status()
+    items = r.json()
+    if not isinstance(items, list):
+        raise RuntimeError("Cashinly returned an unexpected offer list")
+    return {"offers": items}, items
+
+
+def gemsloot(pages):
+    """Public Gemsloot offer list. Points are already USD."""
+    items, seen = [], set()
+    page = 0
+    while page < max(pages, 1) * 200:
+        r = requests.post(
+            "https://gemsloot.com/_api/offer/list",
+            json={"search": [], "filter": "epc", "categorie": "all",
+                  "os": [], "page": page, "provider": []},
+            headers={"User-Agent": EARNLYNX_UA, "Accept": "application/json",
+                     "Origin": "https://gemsloot.com",
+                     "Referer": "https://gemsloot.com/earn/all"},
+            timeout=90)
+        r.raise_for_status()
+        data = r.json()
+        if data.get("err"):
+            raise RuntimeError(f"Gemsloot offer list failed: {data.get('err')}")
+        batch = data.get("offers") or []
+        new = 0
+        for offer in batch:
+            ident = str(offer.get("id"))
+            if ident not in seen:
+                seen.add(ident)
+                items.append(offer)
+                new += 1
+        if not batch or not new:
+            break
+        page += 1
+    return {"offers": items}, items
+
+
+def earnflow(pages):
+    """Public EarnFlow offers. Reward is the sum of step coins; 1,000 coins = $1."""
+    key = "sb_publishable_R1lzDx75IY-7SnBPJrWdXQ_SRQrku-g"
+    headers = {"apikey": key, "Authorization": f"Bearer {key}"}
+    select = ("id,provider_id,name,description,category,casino,devices,countries,"
+              "countries_mode,hold_days,reward,offer_steps(reward,label),"
+              "providers!offers_provider_id_fkey(name)")
+    items, offset, page_size = [], 0, 500
+    while True:
+        r = requests.get(
+            "https://ivfgjrarikkqynvyrfoj.supabase.co/rest/v1/offers",
+            params={"select": select, "enabled": "eq.true"},
+            headers={**headers, "Range": f"{offset}-{offset + page_size - 1}"},
+            timeout=90)
+        r.raise_for_status()
+        batch = r.json()
+        if not isinstance(batch, list):
+            raise RuntimeError("EarnFlow returned an unexpected offer list")
+        items.extend(batch)
+        if len(batch) < page_size:
+            break
+        offset += page_size
+    return {"offers": items}, items
+
+
+def earnit(pages):
+    """Public EarnIt task catalog. Rewards are in cents."""
+    items, page = [], 1
+    while True:
+        r = requests.get(
+            "https://api.earnit.gg/v1/tasks",
+            params={"page": page, "pageSize": 100},
+            headers={"User-Agent": EARNLYNX_UA, "Accept": "application/json"},
+            timeout=90)
+        r.raise_for_status()
+        data = r.json()
+        batch = data.get("data") or []
+        items.extend(batch)
+        meta = data.get("meta") or {}
+        if not batch or page >= int(meta.get("pageCount") or page):
+            break
+        page += 1
+    return data, items
+
+
+def arcrewards_configured():
+    return site_auth_configured("ARCREWARDS")
+
+
+def arcrewards_session():
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": EARNLYNX_UA,
+        "Accept": "application/json",
+        "Origin": "https://arcrewards.net",
+        "Referer": "https://arcrewards.net/signin",
+    })
+    cookie = os.environ.get("ARCREWARDS_SESSION_COOKIE", "").strip()
+    email = os.environ.get("ARCREWARDS_EMAIL", "").strip()
+    password = os.environ.get("ARCREWARDS_PASSWORD", "").strip()
+    if cookie:
+        if "=" in cookie:
+            session.headers["Cookie"] = cookie
+        else:
+            session.headers["Cookie"] = f"session={cookie}"
+    elif email and password:
+        r = session.post(
+            "https://api.arcrewards.net/auth/signin",
+            json={"email": email, "password": password},
+            timeout=90)
+        if r.status_code >= 400:
+            detail = ""
+            try:
+                detail = (r.json() or {}).get("error") or ""
+            except ValueError:
+                detail = r.text[:120]
+            raise RuntimeError(
+                "Arc Rewards email/password login failed"
+                + (f" ({detail})" if detail else "")
+                + ". If the site asks for a captcha, set ARCREWARDS_SESSION_COOKIE.")
+    else:
+        raise RuntimeError("Arc Rewards needs ARCREWARDS_EMAIL and ARCREWARDS_PASSWORD, "
+                           "or ARCREWARDS_SESSION_COOKIE")
+    me = session.get("https://api.arcrewards.net/auth/me", timeout=90)
+    if me.status_code >= 400:
+        raise RuntimeError("Arc Rewards session was not accepted")
+    return session
+
+
+def _arc_offers(payload):
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        for key in ("offers", "items", "data", "arcscaleOffers"):
+            value = payload.get(key)
+            if isinstance(value, list):
+                return value
+    raise RuntimeError("Arc Rewards returned an unexpected offer list")
+
+
+def arcrewards(pages):
+    session = arcrewards_session()
+    items, seen = [], set()
+    for path in ("/account/offers", "/account/arcscale-offers"):
+        r = session.get("https://api.arcrewards.net" + path, timeout=90)
+        if r.status_code == 404:
+            continue
+        r.raise_for_status()
+        for offer in _arc_offers(r.json()):
+            ident = str(offer.get("id") or offer.get("offerId") or offer.get("slug") or "")
+            if ident and ident not in seen:
+                seen.add(ident)
+                items.append(offer)
+    if not items:
+        raise RuntimeError("Arc Rewards returned no offers")
+    return {"offers": items}, items
+
+
+def cashtask_configured():
+    return site_auth_configured("CASHTASK")
+
+
+def _cashtask_action_id(session):
+    html = session.get("https://cashtask.net/auth/signin", timeout=90).text
+    scripts = re.findall(r"/_next/static/chunks/[^\"']+\.js", html)
+    for src in scripts:
+        js = session.get("https://cashtask.net" + src, timeout=90).text
+        if "createServerReference" not in js:
+            continue
+        if "password" in js and "email" in js:
+            match = re.search(r'createServerReference\)\("([0-9a-f]+)"', js)
+            if match:
+                return match.group(1)
+    # The sign-in action is also shipped in a shared chunk on current deploys.
+    js = session.get("https://cashtask.net/_next/static/chunks/dbb7368d62d5fca5.js", timeout=90).text
+    match = re.search(r'createServerReference\)\("([0-9a-f]+)"', js)
+    if match and "INVALID_CREDENTIALS" in js:
+        return match.group(1)
+    raise RuntimeError("CashTask login action was not found")
+
+
+def cashtask_session():
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": EARNLYNX_UA,
+        "Origin": "https://cashtask.net",
+        "Referer": "https://cashtask.net/auth/signin",
+    })
+    cookie = os.environ.get("CASHTASK_SESSION_COOKIE", "").strip()
+    email = os.environ.get("CASHTASK_EMAIL", "").strip()
+    password = os.environ.get("CASHTASK_PASSWORD", "").strip()
+    if cookie:
+        if "=" in cookie:
+            session.headers["Cookie"] = cookie
+        else:
+            session.cookies.set("__Secure-authjs.session-token", cookie,
+                                domain="cashtask.net", path="/")
+    elif email and password:
+        action = _cashtask_action_id(session)
+        r = session.post(
+            "https://cashtask.net/auth/signin",
+            data=json.dumps([{"email": email, "password": password}]),
+            headers={
+                "Accept": "text/x-component",
+                "Content-Type": "text/plain;charset=UTF-8",
+                "Next-Action": action,
+            },
+            timeout=90)
+        if r.status_code >= 400 or "INVALID_CREDENTIALS" in r.text or "Invalid credentials" in r.text:
+            raise RuntimeError("CashTask email/password login failed")
+    else:
+        raise RuntimeError("CashTask needs CASHTASK_EMAIL and CASHTASK_PASSWORD, "
+                           "or CASHTASK_SESSION_COOKIE")
+    check = session.get("https://cashtask.net/api/auth/session", timeout=90)
+    check.raise_for_status()
+    try:
+        info = check.json()
+    except ValueError:
+        info = None
+    if not info:
+        raise RuntimeError("CashTask session was not accepted")
+    return session
+
+
+def _cashtask_offers_from_text(text):
+    found, seen = [], set()
+    for match in re.finditer(r'\{[^{}]*"reward"\s*:\s*-?\d+(?:\.\d+)?[^{}]*\}', text):
+        raw = match.group(0)
+        try:
+            obj = json.loads(raw)
+        except ValueError:
+            continue
+        ident = obj.get("id")
+        if ident and obj.get("name") and ident not in seen:
+            seen.add(ident)
+            found.append(obj)
+    return found
+
+
+def cashtask(pages):
+    session = cashtask_session()
+    items = []
+    for path in ("/api/trpc/offers.list", "/api/trpc/offer.list", "/api/offers"):
+        r = session.get("https://cashtask.net" + path, timeout=90)
+        if r.status_code >= 400:
+            continue
+        try:
+            payload = r.json()
+        except ValueError:
+            continue
+        if isinstance(payload, list) and payload and isinstance(payload[0], dict) and payload[0].get("result"):
+            payload = payload[0]["result"].get("data", {})
+            if isinstance(payload, dict) and "json" in payload:
+                payload = payload["json"]
+        if isinstance(payload, dict):
+            payload = payload.get("offers") or payload.get("data") or payload.get("items") or []
+        if isinstance(payload, list) and payload:
+            items = payload
+            break
+    if not items:
+        r = session.get("https://cashtask.net/dashboard/offers",
+                        headers={"RSC": "1", "Accept": "text/x-component"}, timeout=90)
+        r.raise_for_status()
+        items = _cashtask_offers_from_text(r.text)
+    if not items:
+        r = session.get("https://cashtask.net/dashboard/offers", timeout=90)
+        r.raise_for_status()
+        items = _cashtask_offers_from_text(r.text)
+    if not items:
+        raise RuntimeError("CashTask returned no offers")
+    return {"offers": items}, items
+
+
 def normalize(site, o):
     n = dict(site=site, id=None, name=None, payout_usd=None, cost=None,
              category=None, devices=[], countries=None, tracking_time=None, url=None)
@@ -280,6 +575,71 @@ def normalize(site, o):
                  devices=o.get("devices") or [],
                  countries=countries,
                  url="https://earnlynx.com/dashboard/tasks")
+    elif site == "cashinly":
+        n.update(id=str(o["id"]), name=o.get("title") or o.get("name"),
+                 payout_usd=money(o.get("payout_coins"), 1000),  # 1,000 coins = $1
+                 category=o.get("type"),
+                 url="https://cashinly.org/tasks")
+    elif site == "gemsloot":
+        cats = o.get("category") or {}
+        category = list(cats) if isinstance(cats, dict) else cats
+        devices = list(o.get("os") or {}) if isinstance(o.get("os"), dict) else (o.get("os") or [])
+        n.update(id=str(o["id"]), name=o.get("name"),
+                 payout_usd=money(o.get("points")),  # Gemsloot points are USD
+                 category=category, devices=devices,
+                 url=f"https://gemsloot.com/earn?modal=offer_3&name={enc(o['id'])}")
+    elif site == "earnflow":
+        steps = o.get("offer_steps") or []
+        coins = o.get("reward") or sum((step.get("reward") or 0) for step in steps)
+        countries = o.get("countries")
+        if o.get("countries_mode") == "deny":
+            countries = None
+        provider = ((o.get("providers") or {}).get("name") if isinstance(o.get("providers"), dict)
+                    else o.get("provider_id"))
+        n.update(id=str(o["id"]), name=o.get("name"),
+                 payout_usd=money(coins, 1000),  # 1,000 coins = $1
+                 category=o.get("category") or ("casino" if o.get("casino") else None),
+                 devices=o.get("devices") or [],
+                 countries=countries,
+                 url=f"https://earnflow.gg/earn?offer={enc(o['id'])}")
+        if provider:
+            o = dict(o, provider=provider)
+    elif site == "earnit":
+        reward = o.get("boostedTotalRewardAmount") or o.get("totalRewardAmount")
+        regions = o.get("regions") or {}
+        countries = regions.get("countryCodes") if isinstance(regions, dict) else None
+        if isinstance(regions, dict) and regions.get("isGlobal"):
+            countries = countries or ["US", "CA"]
+        provider = ((o.get("provider") or {}).get("slug") if isinstance(o.get("provider"), dict)
+                    else o.get("provider"))
+        n.update(id=str(o["id"]), name=o.get("name"),
+                 payout_usd=money(reward, 1000),  # 1,000 reward units = $1
+                 category=o.get("category"),
+                 devices=o.get("devices") or o.get("platforms") or [],
+                 countries=countries,
+                 url=f"https://earnit.gg/earn?modal=task&id={enc(o['id'])}")
+        if provider:
+            o = dict(o, provider=provider)
+    elif site == "arcrewards":
+        payout = o.get("payoutUsd")
+        if payout is None:
+            payout = o.get("amountUsd")
+        if payout is None:
+            payout = o.get("rewardUsd")
+        n.update(id=str(o.get("id") or o.get("offerId")),
+                 name=o.get("title") or o.get("name"),
+                 payout_usd=money(payout),
+                 category=o.get("category"),
+                 devices=o.get("devices") or [],
+                 countries=o.get("countries"),
+                 url="https://arcrewards.net/earn")
+    elif site == "cashtask":
+        n.update(id=str(o["id"]), name=o.get("name"),
+                 payout_usd=money(o.get("reward"), 1000),  # 1,000 points = $1
+                 category=o.get("category"),
+                 devices=o.get("devices") or [],
+                 countries=o.get("countries"),
+                 url="https://cashtask.net/dashboard/offers")
     description = o.get("description")
     if site == "earnlynx" and o.get("instructions"):
         description = "\n".join(part for part in (description, o.get("instructions")) if part)
@@ -292,6 +652,8 @@ def normalize(site, o):
 FETCHERS = {
     "sparkvey": sparkvey, "rewardflow": rewardflow, "earnquid": earnquid,
     "cashinstyle": cashinstyle, "bitrewards": bitrewards, "earnlynx": earnlynx,
+    "cashinly": cashinly, "gemsloot": gemsloot, "earnflow": earnflow,
+    "earnit": earnit, "arcrewards": arcrewards, "cashtask": cashtask,
 }
 
 
@@ -337,9 +699,11 @@ def fetch_site(site, pages=1, save_samples=False):
             }
             if not sample["tasks"] and not sample["wallOffers"]:
                 sample = {"tasks": chosen, "wallOffers": []}
-        else:
+        elif site == "bitrewards":
             sample = {"result": {"data": {"json": {
                 "offers": chosen, "count": data["result"]["data"]["json"]["count"]}}}}
+        else:
+            sample = {"offers": chosen}
         path = Path(__file__).resolve().parent / f"{site}-sample.json"
         path.write_text(json.dumps(sample, indent=2, ensure_ascii=False) + "\n")
     return [normalize(site, o) for o in items]
@@ -363,7 +727,7 @@ def main():
 
     failed = False
     results = {}
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         for site, offers, error in pool.map(run, FETCHERS):
             results[site] = offers
             if error:
